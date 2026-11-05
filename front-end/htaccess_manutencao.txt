@@ -1,0 +1,15 @@
+# ========================================================
+# .htaccess PARA MODO MANUTENÇÃO (TurboCloud / cPanel)
+# ========================================================
+# Este arquivo garante que qualquer página ou rota acessada
+# exiba a tela de manutenção index.html sem precisar do Python.
+
+RewriteEngine On
+
+# Permite carregar arquivos estáticos (imagens, css, favicon) se necessário
+RewriteCond %{REQUEST_URI} \.(jpg|jpeg|png|gif|ico|css|js|svg|woff2)$ [NC]
+RewriteRule ^ - [L]
+
+# Se a requisição NÃO for para o próprio index.html, redireciona para ele
+RewriteCond %{REQUEST_URI} !^/index\.html$ [NC]
+RewriteRule ^(.*)$ /index.html [R=302,L]
