@@ -6,6 +6,7 @@ front-end/js/node_modules/
 *.log
 *.crdownload
 private_uploads/
+site_storage/
 
 # Pacotes de deploy e arquivos compactados
 *.zip

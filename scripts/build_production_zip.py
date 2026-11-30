@@ -35,6 +35,7 @@ EXCLUDE_DIRS = {
     "recordings",
     "storage",
     "private_uploads",
+    "site_storage",
 }
 
 EXCLUDE_EXTENSIONS = {

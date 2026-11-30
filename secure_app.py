@@ -24,6 +24,7 @@ from participants_api import create_participants_blueprint
 from participant_api import create_participant_blueprint
 from results_api import create_results_blueprint
 from recording_retention import start_recording_maintenance
+from site_editor_api import create_site_editor_blueprint
 from support_finance_api import create_support_finance_blueprint
 
 load_dotenv()
@@ -372,6 +373,7 @@ app.register_blueprint(create_participant_blueprint(open_database, token_payload
 app.register_blueprint(create_webrtc_signaling_blueprint(open_database, token_payload))
 app.register_blueprint(create_results_blueprint(open_database, token_payload))
 app.register_blueprint(create_admin_blueprint(open_database, token_payload))
+app.register_blueprint(create_site_editor_blueprint(open_database, token_payload))
 app.register_blueprint(create_support_finance_blueprint(open_database, token_payload))
 app.register_blueprint(create_error_monitoring_blueprint(open_database, token_payload))
 install_error_handlers(app, open_database, token_payload)
